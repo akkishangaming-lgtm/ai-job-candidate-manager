@@ -1,0 +1,714 @@
+/* ==========================================================================
+   AI Job Candidate Manager – candidate-dashboard.css
+   Version: 1.0.0
+   ========================================================================== */
+
+/* ----- CSS Custom Properties --------------------------------------------- */
+:root {
+  --ajcm-primary:        #2563eb;
+  --ajcm-primary-dark:   #1d4ed8;
+  --ajcm-primary-light:  #eff6ff;
+  --ajcm-success:        #16a34a;
+  --ajcm-warning:        #d97706;
+  --ajcm-danger:         #dc2626;
+  --ajcm-info:           #0891b2;
+  --ajcm-text:           #1e293b;
+  --ajcm-text-muted:     #64748b;
+  --ajcm-border:         #e2e8f0;
+  --ajcm-bg:             #f8fafc;
+  --ajcm-white:          #ffffff;
+  --ajcm-sidebar-width:  260px;
+  --ajcm-radius:         8px;
+  --ajcm-shadow:         0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+  --ajcm-shadow-md:      0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+  --ajcm-transition:     0.2s ease;
+}
+
+/* ----- Reset / Base ------------------------------------------------------ */
+#ajcm-dashboard,
+#ajcm-dashboard * {
+  box-sizing: border-box;
+}
+
+#ajcm-dashboard {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  color: var(--ajcm-text);
+  background: var(--ajcm-bg);
+  min-height: 100vh;
+}
+
+/* ----- Layout ------------------------------------------------------------ */
+.ajcm-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ----- Sidebar ----------------------------------------------------------- */
+.ajcm-sidebar {
+  width: var(--ajcm-sidebar-width);
+  flex-shrink: 0;
+  background: var(--ajcm-white);
+  border-right: 1px solid var(--ajcm-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.ajcm-sidebar-profile {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--ajcm-border);
+  text-align: center;
+}
+
+.ajcm-avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.ajcm-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ajcm-border);
+}
+
+.ajcm-avatar-upload-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--ajcm-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: #fff;
+  transition: background var(--ajcm-transition);
+}
+
+.ajcm-avatar-upload-btn:hover { background: var(--ajcm-primary-dark); }
+
+.ajcm-sidebar-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ajcm-text);
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.ajcm-sidebar-email {
+  font-size: 12px;
+  color: var(--ajcm-text-muted);
+  word-break: break-all;
+  margin-bottom: 12px;
+}
+
+/* Progress bar */
+.ajcm-completion-wrap { margin-top: 8px; }
+
+.ajcm-completion-label {
+  font-size: 11px;
+  color: var(--ajcm-text-muted);
+  margin-bottom: 4px;
+}
+
+.ajcm-progress-bar {
+  height: 6px;
+  background: var(--ajcm-border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.ajcm-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ajcm-primary), var(--ajcm-success));
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+/* Nav */
+.ajcm-nav {
+  padding: 12px 8px;
+  flex: 1;
+}
+
+.ajcm-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: var(--ajcm-radius);
+  cursor: pointer;
+  color: var(--ajcm-text);
+  font-size: 14px;
+  text-align: left;
+  transition: background var(--ajcm-transition), color var(--ajcm-transition);
+  line-height: 1.4;
+}
+
+.ajcm-nav-item:hover {
+  background: var(--ajcm-primary-light);
+  color: var(--ajcm-primary);
+}
+
+.ajcm-nav-item.active {
+  background: var(--ajcm-primary);
+  color: var(--ajcm-white);
+}
+
+.ajcm-nav-icon { font-size: 16px; flex-shrink: 0; }
+
+/* ----- Main Content ------------------------------------------------------ */
+.ajcm-main {
+  flex: 1;
+  padding: 32px;
+  min-width: 0;
+  position: relative;
+}
+
+/* ----- Sections ---------------------------------------------------------- */
+.ajcm-section { display: none; }
+.ajcm-section.active { display: block; }
+
+.ajcm-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ajcm-text);
+  margin: 0 0 20px;
+}
+
+.ajcm-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ajcm-section-header .ajcm-section-title { margin: 0; }
+
+/* ----- Card -------------------------------------------------------------- */
+.ajcm-card {
+  background: var(--ajcm-white);
+  border: 1px solid var(--ajcm-border);
+  border-radius: var(--ajcm-radius);
+  padding: 24px;
+  box-shadow: var(--ajcm-shadow);
+  margin-bottom: 20px;
+}
+
+/* ----- Stats grid -------------------------------------------------------- */
+.ajcm-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ajcm-stat-card {
+  background: var(--ajcm-white);
+  border: 1px solid var(--ajcm-border);
+  border-radius: var(--ajcm-radius);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--ajcm-shadow);
+}
+
+.ajcm-stat-icon { font-size: 28px; margin-bottom: 6px; }
+
+.ajcm-stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ajcm-primary);
+  line-height: 1;
+}
+
+.ajcm-stat-label {
+  font-size: 12px;
+  color: var(--ajcm-text-muted);
+  margin-top: 4px;
+}
+
+/* ----- Forms ------------------------------------------------------------- */
+.ajcm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ajcm-form-full { grid-column: 1 / -1; }
+
+.ajcm-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ajcm-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ajcm-text);
+}
+
+.ajcm-form-group input,
+.ajcm-form-group select,
+.ajcm-form-group textarea {
+  border: 1px solid var(--ajcm-border);
+  border-radius: var(--ajcm-radius);
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--ajcm-text);
+  background: var(--ajcm-white);
+  transition: border-color var(--ajcm-transition), box-shadow var(--ajcm-transition);
+  width: 100%;
+  font-family: inherit;
+}
+
+.ajcm-form-group input:focus,
+.ajcm-form-group select:focus,
+.ajcm-form-group textarea:focus {
+  outline: none;
+  border-color: var(--ajcm-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.ajcm-form-group input[readonly] {
+  background: var(--ajcm-bg);
+  cursor: not-allowed;
+}
+
+.ajcm-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+.ajcm-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* Location section inside profile */
+.ajcm-location-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ajcm-border);
+}
+
+.ajcm-location-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+/* ----- Buttons ----------------------------------------------------------- */
+.ajcm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--ajcm-radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background var(--ajcm-transition), transform 0.1s;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.ajcm-btn:active { transform: scale(0.97); }
+
+.ajcm-btn-primary {
+  background: var(--ajcm-primary);
+  color: var(--ajcm-white);
+}
+
+.ajcm-btn-primary:hover { background: var(--ajcm-primary-dark); }
+
+.ajcm-btn-secondary {
+  background: var(--ajcm-bg);
+  color: var(--ajcm-primary);
+  border: 1px solid var(--ajcm-primary);
+}
+
+.ajcm-btn-secondary:hover { background: var(--ajcm-primary-light); }
+
+.ajcm-btn-ghost {
+  background: transparent;
+  color: var(--ajcm-text-muted);
+  border: 1px solid var(--ajcm-border);
+}
+
+.ajcm-btn-ghost:hover {
+  background: var(--ajcm-bg);
+  color: var(--ajcm-text);
+}
+
+.ajcm-btn-danger {
+  background: #fef2f2;
+  color: var(--ajcm-danger);
+  border: 1px solid #fecaca;
+}
+
+.ajcm-btn-danger:hover { background: #fee2e2; }
+
+.ajcm-btn-sm {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+/* ----- Entry Lists (education, experience, saved jobs) ------------------- */
+.ajcm-entries-list { display: flex; flex-direction: column; gap: 12px; }
+
+.ajcm-entry-card {
+  background: var(--ajcm-white);
+  border: 1px solid var(--ajcm-border);
+  border-radius: var(--ajcm-radius);
+  padding: 16px 20px;
+  box-shadow: var(--ajcm-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ajcm-entry-card-body { flex: 1; min-width: 0; }
+.ajcm-entry-card-title { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+.ajcm-entry-card-subtitle { color: var(--ajcm-text-muted); font-size: 13px; }
+.ajcm-entry-card-date { font-size: 12px; color: var(--ajcm-text-muted); margin-top: 4px; }
+.ajcm-entry-card-desc { font-size: 13px; color: var(--ajcm-text); margin-top: 6px; }
+
+.ajcm-entry-card-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ----- Skills ------------------------------------------------------------ */
+.ajcm-add-skill-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ajcm-skill-input {
+  flex: 1;
+  min-width: 140px;
+  border: 1px solid var(--ajcm-border);
+  border-radius: var(--ajcm-radius);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.ajcm-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ajcm-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  border: 1px solid var(--ajcm-border);
+}
+
+.ajcm-skill-tag.beginner    { background: var(--ajcm-primary-light); color: var(--ajcm-primary); border-color: #bfdbfe; }
+.ajcm-skill-tag.intermediate { background: #f0fdf4; color: var(--ajcm-success); border-color: #bbf7d0; }
+.ajcm-skill-tag.expert       { background: #fef3c7; color: var(--ajcm-warning); border-color: #fde68a; }
+
+.ajcm-skill-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.6;
+}
+
+.ajcm-skill-remove:hover { opacity: 1; }
+
+/* ----- Resume preview ---------------------------------------------------- */
+.ajcm-resume-preview {
+  border: 1px solid var(--ajcm-border);
+  border-radius: var(--ajcm-radius);
+  overflow: hidden;
+}
+
+.ajcm-resume-preview iframe {
+  width: 100%;
+  min-height: 600px;
+  border: none;
+  display: block;
+}
+
+/* ----- Applications table ------------------------------------------------ */
+.ajcm-table-wrapper {
+  overflow-x: auto;
+}
+
+.ajcm-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--ajcm-white);
+  border-radius: var(--ajcm-radius);
+  overflow: hidden;
+  box-shadow: var(--ajcm-shadow);
+}
+
+.ajcm-table th,
+.ajcm-table td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid var(--ajcm-border);
+}
+
+.ajcm-table th {
+  background: var(--ajcm-bg);
+  font-weight: 700;
+  color: var(--ajcm-text-muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.ajcm-table tr:last-child td { border-bottom: none; }
+.ajcm-table tr:hover td { background: var(--ajcm-bg); }
+
+/* Application status badges */
+.ajcm-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.ajcm-badge-applied           { background: #eff6ff; color: var(--ajcm-primary); }
+.ajcm-badge-viewed            { background: #f0fdf4; color: var(--ajcm-success); }
+.ajcm-badge-shortlisted       { background: #fef3c7; color: var(--ajcm-warning); }
+.ajcm-badge-rejected          { background: #fef2f2; color: var(--ajcm-danger); }
+.ajcm-badge-interview_scheduled { background: #f0f9ff; color: var(--ajcm-info); }
+.ajcm-badge-hired             { background: #f0fdf4; color: var(--ajcm-success); border: 1px solid #bbf7d0; }
+
+/* ----- Upload progress --------------------------------------------------- */
+.ajcm-upload-progress {
+  height: 4px;
+  background: var(--ajcm-border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.ajcm-upload-bar {
+  height: 100%;
+  background: var(--ajcm-primary);
+  width: 0;
+  border-radius: 99px;
+  transition: width 0.3s ease;
+  animation: ajcm-progress-pulse 1.5s ease infinite;
+}
+
+@keyframes ajcm-progress-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* ----- Notice / Info box ------------------------------------------------- */
+.ajcm-notice {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--ajcm-radius);
+  padding: 14px 18px;
+  color: var(--ajcm-primary);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.ajcm-completion-tips h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+/* ----- Toast notification ------------------------------------------------ */
+.ajcm-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: var(--ajcm-text);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--ajcm-radius);
+  font-size: 14px;
+  box-shadow: var(--ajcm-shadow-md);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+  max-width: 320px;
+}
+
+.ajcm-toast.ajcm-toast-show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ajcm-toast.ajcm-toast-success { background: var(--ajcm-success); }
+.ajcm-toast.ajcm-toast-error   { background: var(--ajcm-danger); }
+.ajcm-toast.ajcm-toast-info    { background: var(--ajcm-info); }
+
+/* ----- Mobile header ----------------------------------------------------- */
+.ajcm-mobile-header {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--ajcm-white);
+  border-bottom: 1px solid var(--ajcm-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ajcm-mobile-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.ajcm-hamburger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+}
+
+.ajcm-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--ajcm-text);
+  border-radius: 2px;
+  transition: all var(--ajcm-transition);
+}
+
+/* ----- Not logged in ----------------------------------------------------- */
+.ajcm-not-logged-in {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 15px;
+}
+
+.ajcm-not-logged-in a {
+  color: var(--ajcm-primary);
+  text-decoration: underline;
+}
+
+/* ----- Utility ----------------------------------------------------------- */
+.ajcm-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--ajcm-text-muted);
+  font-size: 14px;
+}
+
+.ajcm-nav-link {
+  color: var(--ajcm-primary);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.ajcm-nav-link:hover { text-decoration: underline; }
+
+.description { font-size: 12px; color: var(--ajcm-text-muted); margin-top: 4px; }
+
+/* ----- Responsive: Tablet (≤1024px) -------------------------------------- */
+@media (max-width: 1024px) {
+  .ajcm-main { padding: 24px 20px; }
+  .ajcm-form-grid { grid-template-columns: 1fr; }
+  .ajcm-form-full { grid-column: 1; }
+}
+
+/* ----- Responsive: Mobile (≤768px) --------------------------------------- */
+@media (max-width: 768px) {
+  .ajcm-mobile-header { display: flex; }
+
+  .ajcm-layout { position: relative; }
+
+  .ajcm-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform var(--ajcm-transition);
+  }
+
+  .ajcm-sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,.15); }
+
+  .ajcm-main {
+    padding: 16px;
+    width: 100%;
+  }
+
+  .ajcm-stats-grid { grid-template-columns: 1fr 1fr; }
+
+  .ajcm-add-skill-row { flex-direction: column; }
+  .ajcm-skill-input { width: 100%; }
+
+  .ajcm-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+
+  .ajcm-entry-card { flex-direction: column; gap: 10px; }
+  .ajcm-entry-card-actions { width: 100%; justify-content: flex-end; }
+
+  .ajcm-form-actions { flex-direction: column; }
+  .ajcm-btn { width: 100%; justify-content: center; }
+
+  .ajcm-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 199;
+    display: none;
+  }
+
+  .ajcm-sidebar-overlay.show { display: block; }
+}
